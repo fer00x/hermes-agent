@@ -151,18 +151,18 @@ Toda la documentación está en **[hermes-agent.nousresearch.com/docs](https://h
 
 ## Migración desde OpenClaw
 
-Si vienes de OpenClaw, Hermes puede importar automáticamente tu configuración, memorias, habilidades y claves API.
+Si vienes de OpenClaw, Hermes puede importar tu configuración, memorias y habilidades. En la migración manual, las claves API solo se importan si lo pides explícitamente.
 
-**Durante la configuración inicial:** El asistente de configuración (`hermes setup`) detecta automáticamente `~/.openclaw` y ofrece migrar antes de que comience la configuración.
+**Durante la configuración inicial:** Si `hermes setup` detecta `~/.openclaw`, ofrece importar esos datos, incluidas las claves API permitidas. Revisa la vista previa antes de confirmar.
 
 **En cualquier momento después de instalar:**
 
 ```bash
 hermes plugins install agent-importers  # una vez: OpenClaw, Claude Code, Codex y Cursor
-hermes claw migrate              # Migración interactiva (preset completo)
-hermes claw migrate --dry-run    # Vista previa de qué se migraría
-hermes claw migrate --preset user-data   # Migrar sin secretos
-hermes claw migrate --overwrite  # Sobreescribir conflictos existentes
+hermes import-agent openclaw                       # Migración interactiva (preset completo)
+hermes import-agent openclaw --dry-run             # Vista previa, sin aplicar cambios
+hermes import-agent openclaw --preset user-data    # Excluye la configuración de infraestructura
+hermes import-agent openclaw --overwrite           # Sobrescribir archivos en conflicto
 ```
 
 Qué se importa:
@@ -172,11 +172,11 @@ Qué se importa:
 - **Habilidades** — habilidades creadas por el usuario → `~/.hermes/skills/openclaw-imports/`
 - **Lista de comandos permitidos** — patrones de aprobación
 - **Configuración de mensajería** — configuración de plataformas, usuarios permitidos, directorio de trabajo
-- **Claves API** — secretos en lista de permitidos (Telegram, OpenRouter, OpenAI, Anthropic, ElevenLabs)
+- **Claves API** — solo las admitidas (por ejemplo, OpenRouter, OpenAI y Anthropic) y, en la migración manual, solo con `--migrate-secrets`
 - **Assets de TTS** — archivos de audio del espacio de trabajo
 - **Instrucciones del espacio de trabajo** — AGENTS.md (con `--workspace-target`)
 
-Consulta `hermes claw migrate --help` para todas las opciones, o usa la habilidad `openclaw-migration` para una migración guiada interactiva por el agente con vistas previas de dry-run.
+`hermes claw migrate` sigue funcionando como alias. Consulta la [guía de migración de OpenClaw](https://hermes-agent.nousresearch.com/docs/guides/migrate-from-openclaw) para ver todas las opciones.
 
 ---
 
